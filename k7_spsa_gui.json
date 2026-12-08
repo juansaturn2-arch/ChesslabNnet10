@@ -1,0 +1,11 @@
+{
+ "engine": "D:\\CLCoreGCC\\chesslabNnet10\\ChesslabNNet10_bmi2.exe",
+ "net": "D:\\CLCoreGCC\\chesslabNnet10\\k7net.bin",
+ "workers": "14",
+ "tc": "5+0.05",
+ "pairs": "10000",
+ "hash": "256",
+ "openings": "",
+ "state": "D:\\CLCoreGCC\\chesslabNnet10\\k7_spsa_state.json",
+ "plies": "8"
+}
