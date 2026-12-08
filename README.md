@@ -1,5 +1,9 @@
 # ChesslabNNet10
 
+<p align="center">
+  <img src="ChesslabNnet10.png" alt="ChesslabNNet10" width="700">
+</p>
+
 **A single-file UCI chess engine by K7 ChessLab: NNUE evaluation on a bitboard search.**
 
 ChesslabNNet10 combines the search of **CLPext 0.5** (K7's PEXT-bitboard engine) with **K7NN**, K7's own neural network evaluation, trained on 700 million positions. It is one C++ file, builds with a single g++ command, and has the net and an opening book built into the exe.
