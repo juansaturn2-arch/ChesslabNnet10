@@ -17,11 +17,11 @@ Ratings are from gauntlets against Stockfish anchors (see [Strength](#strength))
 
 There are three builds of the same engine. Pick the fastest one your CPU supports:
 
-| Exe | CPU | Notes |
-|---|---|---|
-| `ChesslabNNet10_bmi2.exe` | Intel Haswell (2013) or newer, AMD Ryzen 5000 (Zen 3) or newer | Fastest: PEXT + AVX2 |
-| `ChesslabNNet10_avx2.exe` | AMD Ryzen 1000–3000 (Zen 1 / Zen 2) | PEXT is very slow on these CPUs, so this build uses ray attacks + AVX2 |
-| `ChesslabNNet10_x86-64.exe` | Any 64-bit CPU | Slowest, runs everywhere |
+| Exe | CPU | Notes | 1-core rating |
+|---|---|---|---|
+| `ChesslabNNet10_bmi2.exe` | Intel Haswell (2013) or newer, AMD Ryzen 5000 (Zen 3) or newer | Fastest: PEXT + AVX2 | 3441 |
+| `ChesslabNNet10_avx2.exe` | AMD Ryzen 1000–3000 (Zen 1 / Zen 2) | PEXT is very slow on these CPUs, so this build uses ray attacks + AVX2 | 3430 |
+| `ChesslabNNet10_x86-64.exe` | Any 64-bit CPU | Slowest, runs everywhere | 3357 |
 
 All three play the same moves at the same depth; only the speed differs. If the bmi2 exe crashes right away, your CPU doesn't support it: use avx2 or x86-64.
 
@@ -39,6 +39,19 @@ Tested with CLEloFinder: gauntlets against Stockfish versions at fixed anchor ra
 | Stockfish 8 | 3358 | +36 =92 −17 |
 | ChesslabNNet9b | 3340 | +60 =72 −11 |
 | Stockfish 7 | 3302 | +69 =61 −13 |
+
+### The three builds compared (1 core)
+
+All three builds were tested on the same PC (Intel i9-9900K), so the only difference between them is speed.
+
+| Build | Rating | Games | vs bmi2 |
+|---|---|---|---|
+| bmi2 (PEXT + AVX2) | **3441** ±20 | 575 | n/a |
+| avx2 (ray attacks + AVX2) | **3430** ±18 | 509 | −11 |
+| x86-64 (ray attacks, no AVX2) | **3357** ±19 | 505 | −84 |
+
+The avx2 build loses only a little: in an NNUE engine most of the time goes into the net, not attack generation. The x86-64 build is much slower because the net runs without AVX2.
+The avx2 and x86-64 builds played the same anchors (Stockfish 7, 8, 9 and 10).
 
 ### 4 cores: 3491 ±21 (311 games)
 
